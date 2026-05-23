@@ -75,6 +75,9 @@ userSchema.methods.comparePassword = async function (password) {
 userSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.password;
+  // Convert _id to id for API response
+  obj.id = obj._id;
+  delete obj._id;
   return obj;
 };
 
